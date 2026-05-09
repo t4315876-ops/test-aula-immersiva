@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR Math Quiz</title>
+    <!-- A-Frame Library -->
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script src="assets/classroom_data.js"></script>
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Overlay UI for Non-VR Desktop view instructions -->
+    <div id="ui-container">
+        <h1>Quiz di Matematica in Realtà Virtuale</h1>
+        <p>Esplora l'aula a 360° e rispondi alle domande.</p>
+        <p class="small-text">Usa il mouse per guardarti intorno. Clicca sulle opzioni per rispondere.</p>
+    </div>
+
+    <!-- A-Frame Scene -->
+    <a-scene cursor="rayOrigin: mouse" raycaster="objects: .clickable">
+        
+        <!-- Assets Management -->
+        <a-assets timeout="10000">
+            <img id="classroom" src="assets/classroom_360.png" alt="Classroom 360">
+        </a-assets>
+
+        <!-- Environment -->
+        <a-sky src="#classroom" rotation="0 -90 0" color="#222"></a-sky>
+
+        <!-- Camera and Cursor -->
+        <a-entity position="0 1.6 0">
+            <a-camera look-controls="pointerLockEnabled: false">
+                <!-- Gaze Cursor - Always visible to ensure it works on all devices -->
+                <a-cursor 
+                    id="vr-cursor"
+                    visible="true"
+                    fuse="true" 
+                    fuse-timeout="1500"
+                    color="#4CC3D9"
+                    raycaster="objects: .clickable">
+                </a-cursor>
+            </a-camera>
+            
+            <!-- VR Controllers (Laser Pointers with visible lines) -->
+            <a-entity laser-controls="hand: left" raycaster="objects: .clickable; far: 10" line="color: #4CC3D9; opacity: 0.75"></a-entity>
+            <a-entity laser-controls="hand: right" raycaster="objects: .clickable; far: 10" line="color: #4CC3D9; opacity: 0.75"></a-entity>
+        </a-entity>
+
+        <!-- Quiz Container -->
+        <a-entity id="quiz-container" position="0 1.5 -3">
+            
+            <!-- Question 1 -->
+            <a-entity id="q1" class="question-panel" visible="true">
+                <a-plane position="0 0.5 0" width="3" height="1" color="#111111" opacity="0.8" material="shader: flat; borderRadius: 0.2">
+                    <a-text value="1. Qual e' il risultato di 8 + 5 x 2?" align="center" width="2.8" position="0 0 0.01" color="#ffffff"></a-text>
+                </a-plane>
+
+                <a-entity position="0 -0.5 0">
+                    <a-plane class="clickable option" position="-1 0 0" width="0.8" height="0.4" color="#2b5e7d" data-correct="false" data-next="q2" material="shader: flat">
+                        <a-text value="A) 26" align="center" position="0 0 0.01"></a-text>
+                    </a-plane>
+                    
+                    <a-plane class="clickable option" position="0 0 0" width="0.8" height="0.4" color="#2b5e7d" data-correct="true" data-next="q2" material="shader: flat">
+                        <a-text value="B) 18" align="center" position="0 0 0.01"></a-text>
+                    </a-plane>
+                    
+                    <a-plane class="clickable option" position="1 0 0" width="0.8" height="0.4" color="#2b5e7d" data-correct="false" data-next="q2" material="shader: flat">
+                        <a-text value="C) 16" align="center" position="0 0 0.01"></a-text>
+                    </a-plane>
+                </a-entity>
+            </a-entity>
+
+            <!-- Question 2 -->
+            <a-entity id="q2" class="question-panel" visible="false">
+                <a-plane position="0 0.5 0" width="3" height="1" color="#111111" opacity="0.8" material="shader: flat; borderRadius: 0.2">
+                    <a-text value="2. Risolvi l'equazione: 3x - 7 = 8" align="center" width="2.8" position="0 0 0.01" color="#ffffff"></a-text>
+                </a-plane>
+
+                <a-entity position="0 -0.5 0">
+                    <a-plane class="clickable option" position="-1 0 0" width="0.8" height="0.4" color="#2b5e7d" data-correct="false" data-next="result" material="shader: flat">
+                        <a-text value="x = 3" align="center" position="0 0 0.01"></a-text>
+                    </a-plane>
+                    
+                    <a-plane class="clickable option" position="0 0 0" width="0.8" height="0.4" color="#2b5e7d" data-correct="true" data-next="result" material="shader: flat">
+                        <a-text value="x = 5" align="center" position="0 0 0.01"></a-text>
+                    </a-plane>
+                    
+                    <a-plane class="clickable option" position="1 0 0" width="0.8" height="0.4" color="#2b5e7d" data-correct="false" data-next="result" material="shader: flat">
+                        <a-text value="x = 4" align="center" position="0 0 0.01"></a-text>
+                    </a-plane>
+                </a-entity>
+            </a-entity>
+
+            <!-- Result Panel -->
+            <a-entity id="result" class="question-panel" visible="false">
+                <a-plane position="0 0.5 0" width="3" height="1.5" color="#111111" opacity="0.8" material="shader: flat; borderRadius: 0.2">
+                    <a-text id="score-text" value="Quiz Completato!\nPunteggio: 0/2" align="center" width="3" position="0 0.2 0.01" color="#4caf50"></a-text>
+                    
+                    <a-plane class="clickable restart-btn" position="0 -0.4 0.01" width="1.5" height="0.4" color="#ff5722" material="shader: flat">
+                        <a-text value="Ricomincia" align="center" position="0 0 0.01"></a-text>
+                    </a-plane>
+                </a-plane>
+            </a-entity>
+
+        </a-entity>
+
+    </a-scene>
+
+    <script>
+        // Set the classroom image source from the embedded data
+        if (typeof classroomData !== 'undefined') {
+            document.getElementById('classroom').src = classroomData;
+        }
+    </script>
+</body>
+</html>
